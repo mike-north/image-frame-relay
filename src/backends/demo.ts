@@ -56,6 +56,7 @@ export function demoFetch(sql: Sql): typeof fetch {
   return async (input, init) => {
     const response = await fake.fetch(input, init);
     store(sql, fake);
+    fake.forget();
     return response;
   };
 }

@@ -113,6 +113,14 @@ export class FakeSwitchBot {
     this.#uploadCount = uploadCount;
   }
 
+  /** Lets go of what arrived, which only tests look at. The pictures would pile up in a relay that runs on. */
+  forget(): void {
+    this.uploads.length = 0;
+    this.commands.length = 0;
+    this.walls.clear();
+    for (const change of this.#pending) change.image = null;
+  }
+
   readonly fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     this.requestCount++;
     const request = new Request(input, init);
